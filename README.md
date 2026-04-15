@@ -3,17 +3,17 @@
 This is a scalable API-driven Translation Management Service built for DigitalTolk test.
 
 Project path:
-C:\xampp\htdocs\tayyab-test-for-translation-service
+C:\xampp\htdocs\translation-service
 
 Screenshots folder:
-C:\xampp\htdocs\tayyab-test-for-translation-service\screenshots
+C:\xampp\htdocs\translation-service\screenshots
 
 This project provides a backend API for managing translations across multiple locales with tagging, search, and export functionality. It is designed with scalability, clean architecture (SOLID principles), and performance optimization in mind.
 
 Start up steps (simple)
 
 1) Open project in terminal:
-cd C:\xampp\htdocs\tayyab-test-for-translation-service
+cd C:\xampp\htdocs\translation-service
 
 2) Install packages:
 composer install
