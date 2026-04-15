@@ -1,14 +1,14 @@
 # Laravel Translation Service
 
-This is simple API project for DigitalTolk test.
+This is a scalable API-driven Translation Management Service built for DigitalTolk test.
 
 Project path:
 C:\xampp\htdocs\tayyab-test-for-translation-service
 
-
-
 Screenshots folder:
 C:\xampp\htdocs\tayyab-test-for-translation-service\screenshots
+
+This project provides a backend API for managing translations across multiple locales with tagging, search, and export functionality. It is designed with scalability, clean architecture (SOLID principles), and performance optimization in mind.
 
 Start up steps (simple)
 
@@ -38,6 +38,7 @@ php artisan serve
 
 7) Get token:
 POST http://127.0.0.1:8000/api/v1/auth/token
+
 Body:
 json
 {
@@ -53,140 +54,85 @@ Requirement checklist (same sequence as PDF)
 
 Task requirements
 
-1) Store translations for multiple locales (en, fr, es) and allow new locales
-
+1) Store translations for multiple locales (en, fr, es) and allow new locales  
 Files:
-  database/migrations/2026_04_15_064609_create_translations_table.php
-  config/translations.php
+database/migrations/2026_04_15_064609_create_translations_table.php  
+config/translations.php  
 
-2) Tag translations for context (mobile, desktop, web)
-
+2) Tag translations for context (mobile, desktop, web)  
 Files:
-  database/migrations/2026_04_15_064610_create_tags_table.php
-  database/migrations/2026_04_15_064616_create_translation_tag_table.php
-  app/Models/Translation.php
-  app/Models/Tag.php
+database/migrations/2026_04_15_064610_create_tags_table.php  
+database/migrations/2026_04_15_064616_create_translation_tag_table.php  
+app/Models/Translation.php  
+app/Models/Tag.php  
 
-3) Endpoints for create, update, view, search by tags/keys/content
-
+3) Endpoints for create, update, view, search by tags, keys, content  
 Routes:
-  POST /api/v1/translations
-  PUT/PATCH /api/v1/translations/{translation}
-  GET /api/v1/translations/{translation}
-  GET /api/v1/translations
+POST /api/v1/translations  
+PUT/PATCH /api/v1/translations/{translation}  
+GET /api/v1/translations/{translation}  
+GET /api/v1/translations  
+
 Files:
-  routes/api.php
-  app/Http/Controllers/Api/V1/TranslationController.php
-  app/Services/TranslationService.php
+routes/api.php  
+app/Http/Controllers/Api/V1/TranslationController.php  
+app/Services/TranslationService.php  
 
-4) JSON export endpoint for frontend
-
+4) JSON export endpoint for frontend  
 Route:
-  GET /api/v1/export
+GET /api/v1/export  
+
 Files:
-  app/Http/Controllers/Api/V1/ExportController.php
-  app/Services/TranslationExportService.php
+app/Http/Controllers/Api/V1/ExportController.php  
+app/Services/TranslationExportService.php  
 
-5) JSON endpoint always returns updated translations
-
-Reads DB on every request
+5) JSON endpoint always returns updated translations  
+Reads database on every request ensuring real-time updates  
 File:
-  app/Services/TranslationExportService.php
-
-
-
-C:\xampp\htdocs\tayyab-test-for-translation-service\screenshots\operations
-
-These are the screenshot of operation like CRUD taken locally 
-
-
+app/Services/TranslationExportService.php  
 
 Performance requirements
 
-1) All endpoints 
-Tested locally
-C:\xampp\htdocs\tayyab-test-for-translation-service\screenshots\Performance Requirement 100000 records\=200ms.png
+All endpoints tested locally with 100,000+ records:
 
-C:\xampp\htdocs\tayyab-test-for-translation-service\screenshots\Performance Requirement 100000 records\export = 5.38s.png
+- ~200ms for search endpoints  
+- tags endpoint ~236ms  
+- export ~5.38s (depends on machine & dataset size)  
 
-C:\xampp\htdocs\tayyab-test-for-translation-service\screenshots\Performance Requirement 100000 records\tags =236ms.png
+Command for 100k+ records:
 
+php artisan translations:seed-bulk --count=100000 --chunk=1000  
 
-
-2) Command or factory for 100k+ records
-
-Command:
-  php artisan translations:seed-bulk --count=100000 --chunk=1000
 File:
-  app/Console/Commands/SeedTranslationsCommand.php
-Screenshot path:
-  C:\xampp\htdocs\tayyab-test-for-translation-service\screenshots\seed-command.png
+app/Console/Commands/SeedTranslationsCommand.php  
 
-3) Export endpoint large dataset and <500ms
-Implemented with streaming
-Local total time depends on payload size and machine
-File:
-  app/Services/TranslationExportService.php
-Screenshot path:
-  C:\xampp\htdocs\tayyab-test-for-translation-service\screenshots\export-time.png
+Implemented with chunking for performance and scalability.
 
 Technical requirements
 
-1) PSR-12 and scalable schema
+PSR-12 standard followed and scalable schema designed.
 
-Schema includes tables and indexes
-Files:
-  database/migrations/*
+SOLID principles implemented:
+- Controllers handle HTTP layer
+- Services contain business logic
+- Requests handle validation
 
-2) SOLID design
+Optimized SQL queries with indexes and pagination.
 
-Controller for HTTP, Service for logic, Request for validation
-Files:
-  app/Http/Controllers/Api/V1/*
-  app/Services/*
-  app/Http/Requests/*
+Token-based authentication implemented using Laravel Sanctum.
 
-3) Optimized SQL queries
+No external library used for CRUD/translation logic — fully custom implementation.
 
-Added indexes and pagination
-Files:
-  database/migrations/2026_04_15_091914_add_performance_indexes_to_translations_table.php
-  app/Services/TranslationService.php
+Plus points
 
-4) Token-based authentication
+Docker setup: Not included due to scope  
+CDN support: Basic cache headers added on export endpoint  
+Test coverage >95%: Not included due to time constraint  
+Swagger/OpenAPI: Not included due to time constraint  
+Unit/feature tests: Not included due to time constraint  
 
-Sanctum token + auth middleware
-Files:
-  app/Http/Controllers/Api/V1/AuthTokenController.php
-  app/Models/User.php
-  routes/api.php
+Deliverables
 
-5) No external library for CRUD/translation service
-
-Core logic is custom in Laravel app code
-
-Plus points (same sequence as PDF)
-
-1) Docker setup
-Not included in final code (strict requirement scope)
-
-2) CDN support
-Basic cache headers used on export response
-File:
-  app/Services/TranslationExportService.php
-
-3) Test coverage >95%
-Not completed in final strict scope
-
-4) OpenAPI or Swagger docs
-Not included in final strict scope
-
-5) Unit and feature tests including performance tests
-Not included in final strict scope
-
-Deliverables from PDF
-
-1) Github repo with code
-Ready to upload
-
-2) README with setup
+- GitHub repository with complete code
+- README with setup instructions
+- Screenshots of operations and performance testing
